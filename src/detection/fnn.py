@@ -33,44 +33,6 @@ def print_client_label_distributions(client_train_loaders):
         print(dist)
         print("-" * 40)
 
-# def evaluate_and_save(model, loader, output_dir, mode_name="unknown", is_transformer=True):
-#     os.makedirs(output_dir, exist_ok=True)
-#     model.eval()
-#     preds, targets = [], []
-    
-#     with torch.no_grad():
-#         for batch in loader:
-#             x, y = batch['x'].to(device), batch['y'].to(device)
-#             if is_transformer:
-#                 mask = batch['padding_mask'].to(device)
-#                 out = model(x, padding_mask=mask)
-#             else:
-#                 out = model(x)
-#             preds.extend(torch.argmax(out, dim=1).cpu().numpy())
-#             targets.extend(y.cpu().numpy())
-    
-#     metrics = compute_metrics(np.array(targets), np.array(preds))
-    
-#     # save results with mode name 
-#     results_file = os.path.join(output_dir, f"results_{mode_name}.txt")
-#     with open(results_file, "w") as f:
-#         f.write(f"--- Performance Report for Mode: {mode_name.upper()} ---\n\n")
-#         for k, v in metrics.items():
-#             if k != 'confusion_matrix': 
-#                 f.write(f"{k}: {v}\n")
-    
-#     # save confusion Matrix with mode and title 
-#     plt.figure(figsize=(8, 6))
-#     sns.heatmap(metrics['confusion_matrix'], annot=True, fmt='d', cmap='Blues')
-#     plt.title(f"Confusion Matrix - {mode_name.upper()}")
-#     plt.ylabel('Actual Label')
-#     plt.xlabel('Predicted Label')
-    
-#     cm_file = os.path.join(output_dir, f"confusion_matrix_{mode_name}.png")
-#     plt.savefig(cm_file)
-#     plt.close()
-    
-#     print(f"Saved evaluation results to {results_file}")
 
 def set_seed(seed: int):
     np.random.seed(seed)
